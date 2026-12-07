@@ -1,4 +1,4 @@
-# Synthesis: ABC of reproducible numerical science
+# Data management
 
 ## Reading and viewing list
 
@@ -10,7 +10,7 @@
 
  - To get some exposure to a trustworthy institutional long-term data storage provider, read the [Data Terra FAQ](https://www.data-terra.org/foire-aux-questions/).
 
-# The FAIR principles
+## The FAIR principles
 
 Although not perfect, FAIR principles provide a basis for increasing the reproducibility of your research. They encourage you to make your data:
  - Findable (dataset is indexed, has a persistent identifier, has metadata, ...)
@@ -18,7 +18,7 @@ Although not perfect, FAIR principles provide a basis for increasing the reprodu
  - Interoperable (open formats, conventions and standard, ...)
  - Reusable (open license, complete description, ...)
 
-# Data formats for the geoscience
+## Data formats for the geoscience
 
 > [!IMPORTANT]
 > This list is not exhaustive
@@ -41,24 +41,24 @@ NetCDF files contain structured array-like data in a binary format. These are ve
 Shapefiles contain geospatial data in the form of points, lines, and polygons, and associated metadata. The specification is developped by a [private company](https://www.esri.com/en-us/home) but is mostly open. In Python:
  - [The GeoPandas package](https://geopandas.org/en/stable/index.html)
 
-# Long term storage
+## Long term storage
 
 A number of French and European programs provide long-term, reliable, and indexable data storage facilities. Some of them are listed below. These are preferable to commercial alternatives, which terms of use might restict the use of data or might change at any time.
 
-## Generic
+### Generic
 
  - [Zenodo](https://zenodo.org/)
 
  - [recherche.data.gouv.fr](https://recherche.data.gouv.fr/en)
 
-## Domain-specific
+### Domain-specific
 
  - [data-terra](https://www.data-terra.org/) and its Domain-specific websites, for instance:
    * [ODATIS](https://www.odatis-ocean.fr/) for the ocean
    * [AERIS](https://www.aeris-data.fr/) for the atmosphere
    * [THEIA](https://www.theia-land.fr/) for continental surfaces, including glaciers
 
-# Other resources
+## Other resources
 
  - [The original publication of the FAIR principles](https://doi.org/10.1038/sdata.2016.18).
 
