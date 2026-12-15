@@ -42,14 +42,27 @@ git checkout user/sarah
 git merge main
 ```
 
-Git will look at the files in your own branch as well as the files in the main branch and merge these so that you end up with the latest modifications from both of these branches. This works well unless the same part of the same file has been modified in both branches being merged. Since the OpenReproLab team refrains from changing sensitive lab material after release, and since you (should) refrain from modifying lab material that you are not asked to modify, the merging should work.
+Git will look at the files in your own branch as well as the files in the main branch and merge these in a new commit so that you end up with the latest modifications from both of these branches. This works well unless the same part of the same file has been modified in both branches being merged. Since the OpenReproLab team refrains from changing sensitive lab material after release, and since you (should) refrain from modifying lab material that you are not asked to modify, the merging should work.
 
 > [!IMPORTANT]
 > In computer science, something goes wrong everytime someone says "This should work". Ask an instructor or a peer if the process above does not work.
 
-# FAIR principles
+Once this is done, you will have, in your branch:
 
-Part 1 of this lab is a short multiple-choice questionnaire on FAIR principles : [questionnaire-on-fair.md](./questionnaire-on-fair.md). Select the correct answer(s) by adding a lower-case x in the corresponding boxes. Push the update file to Github/Gitlab to check your answers.
+ - All you work from lab 01
+ - All the latest material for lab 02
+
+You can now carry on with lab 02!
+
+This process is illustrated for imaginary user Sarah in the two figures below.
+
+![Illustration of a Git merge commit, building on the previous figure showing a Git history that we may typically see in the official OpenReproLab repository](assets/fig_git-commit-history-and-merge_2.png)
+
+![Illustration of a user carrying on with the work on lab 02, building on the previous figure showing a merge commit in a Git history that we may typically see in the official OpenReproLab repository](assets/fig_git-commit-history-and-merge_3.png)
+
+# FAIR principles for data
+
+Let us first start with [a multiple-choice questionnaire on FAIR principles as applied to data](./questionnaire-on-fair.md). Select the correct answer(s) by adding a lower-case x in the corresponding boxes. Push the updated file to Github/Gitlab to check your answers.
 
 # Data format
 
