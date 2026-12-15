@@ -18,66 +18,70 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 import os
 import sys
 
-from orlcitools import Questionnaire, part_banner, path_of_repo
+import orlcitools
 
-# ---------------------------------------------#
-# Part 1: Questionnaire on the FAIR principles #
-# ---------------------------------------------#
+VerifiedResult = orlcitools.VerifiedResult
+verifiers = []
 
-part_banner(1, "Questionnaire on the FAIR principles")
 
-questionnaire = Questionnaire(
-    os.path.join(
-        path_of_repo(),
-        "labs",
-        "02_data_management",
-        "questionnaire-on-fair.md",
+# ------------------------------------ #
+# Questionnaire on the FAIR principles #
+# ------------------------------------ #
+
+
+correct_answers = [
+    (
+        [0, 1, 2, 3, 4, 5],
+        ("Go check https://doi.org/10.1038/sdata.2016.18"),
+    ),
+    (
+        [1],
+        ("Go check https://www.gofair.foundation/fair-principles"),
+    ),
+    (
+        [2],
+        ("Go check https://www.gofair.foundation/fair-principles"),
+    ),
+    (
+        [0],
+        ("Go check https://www.gofair.foundation/fair-principles"),
+    ),
+    (
+        [2],
+        ("Go check https://www.gofair.foundation/fair-principles"),
+    ),
+    (
+        [1, 2, 4],
+        (
+            "Interoperable data can be used and combined with other data, "
+            "and can be manipulated natively by a variety of software."
+        ),
+    ),
+    (
+        [0, 1, 2, 3, 4, 5],
+        (
+            "To be reusable, datasets need to be thoroughly and clearly "
+            "described, including how they were created, to increase "
+            "transparency and trust. Datasets must also be licensed with "
+            "a licence that permits reuse."
+        ),
+    ),
+]
+
+verifiers.append(
+    orlcitools.Verifier(
+        "Questionnaire on FAIR principles",
+        orlcitools.Questionnaire(
+            os.path.join(dir_lab, "questionnaire-on-fair.md"), correct_answers
+        ),
     )
 )
-all_good = questionnaire.check_answers(
-    [
-        [
-            [0, 1, 2, 3, 4, 5],
-            ("Go check https://www.nature.com/articles/sdata201618"),
-        ],
-        [
-            [1],
-            ("Go check https://www.gofair.foundation/fair-principles"),
-        ],
-        [
-            [2],
-            ("Go check https://www.gofair.foundation/fair-principles"),
-        ],
-        [
-            [0],
-            ("Go check https://www.gofair.foundation/fair-principles"),
-        ],
-        [
-            [2],
-            ("Go check https://www.gofair.foundation/fair-principles"),
-        ],
-        [
-            [1, 2, 4],
-            (
-                "Interoperable data can be used and combined with other data, "
-                "and can be manipulated natively by a variety of software."
-            ),
-        ],
-        [
-            [0, 1, 2, 3, 4, 5],
-            (
-                "To be reusable, datasets need to be thoroughly and clearly "
-                "described, including how they were created, to increase "
-                "transparency and trust. Datasets must also be licensed with "
-                "a licence that permits reuse."
-            ),
-        ],
-    ]
-)
 
-if all_good:
-    print("Lab 02 completed succesfully, congratulations!")
-    sys.exit(0)
-else:
-    print("Some checks failed, keep at it!")
-    sys.exit(1)
+
+# ---------------------------- #
+# Run checks on the entire lab #
+# ---------------------------- #
+
+
+if __name__ == "__main__":
+    orlcitools.verify_lab(verifiers)
