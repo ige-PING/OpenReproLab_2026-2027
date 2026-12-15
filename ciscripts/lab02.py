@@ -20,6 +20,9 @@ import sys
 
 import orlcitools
 
+dir_repo = orlcitools.path_of_repo()
+dir_lab = os.path.join(dir_repo, "labs", "02_data-management")
+
 VerifiedResult = orlcitools.VerifiedResult
 verifiers = []
 
