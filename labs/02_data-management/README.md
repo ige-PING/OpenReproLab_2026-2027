@@ -64,7 +64,6 @@ This process is illustrated for imaginary user Sarah in the two figures below.
 
 Let us first start with [a multiple-choice questionnaire on FAIR principles as applied to data](./questionnaire-on-fair.md). Select the correct answer(s) by adding a lower-case x in the corresponding boxes. Push the updated file to Github/Gitlab to check your answers.
 
-# Data format
+# Data formats for the Geosciences
 
-
-# Conventions
+The remainder of this lab takes place in the Jupyter notebook named [data-format-and-FAIRness.ipynb](./data-format-and-FAIRness.ipynb). Open it and follow the instructions there. Commit and push your notebook to Github/Gitlab to check your answers.

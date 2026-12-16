@@ -94,20 +94,18 @@ filepath_txt = os.path.join(dir_lab, "data", "precipitation_gm2s.txt")
 filepath_csv = os.path.join(
     dir_lab, "data", "precipitation-and-temperature_gm2s.csv"
 )
-filepath_netcdf = "data/temperature-and-pressure.nc"
+filepath_netcdf = os.path.join(dir_lab, "data", "temperature-and-pressure.nc")
 
 # Make sure that no data file has been committed
-verifiers.append(
-    orlcitools.Verifier(
-        "No data file should be committed",
-        [
-            lambda: orlcitools.verifier_function_is_absent(filepath_txt),
-            lambda: orlcitools.verifier_function_is_absent(filepath_csv),
-            lambda: orlcitools.verifier_function_is_absent(filepath_netcdf),
-        ],
-    )
-)
-
+msg = 'Data file "%s" was found but it was expected to be absent.'
+fcts = []
+for path in (filepath_txt, filepath_csv, filepath_netcdf):
+    if os.path.exists(path):
+        outcome = VerifiedResult(False, msg % path)
+    else:
+        outcome = VerifiedResult(True, None)
+    fcts.append(lambda outcome=outcome: outcome)
+verifiers.append(orlcitools.Verifier("No data file should be committed", fcts))
 
 # Parse the code out of the notebook
 filepath_notebook = os.path.join(dir_lab, "data-format-and-FAIRness.ipynb")
@@ -122,7 +120,7 @@ else:
 verifiers.append(
     orlcitools.Verifier(
         "Parsing the Python code out of the notebook",
-        lambda: outcome,
+        lambda outcome=outcome: outcome,
     )
 )
 
@@ -143,7 +141,7 @@ with tempfile.NamedTemporaryFile(dir=dir_lab, delete_on_close=False) as f:
 verifiers.append(
     orlcitools.Verifier(
         "Running the notebook's Python code",
-        lambda: outcome,
+        lambda outcome=outcome: outcome,
     )
 )
 
@@ -173,7 +171,7 @@ def look_for_output(line):
         msg = None
     elif not in_notebook and not in_rerun:
         msg = (
-            "The expected output was found not in the notebook and could "
+            "The expected output was not found in the notebook and could "
             "not be reproduced by running the code."
         )
     elif not in_rerun:
@@ -192,7 +190,7 @@ def look_for_output(line):
 # Manipulation of plain text data with Python intrinsic facilities
 verifiers.append(
     orlcitools.Verifier(
-        "Plain text data format using Python intrinsic facilities",
+        "Plain text data format: print 4th line",
         lambda: look_for_output(
             "Fourth line = 0.0 -84.74238586425781 1.0410851700726198e-06"
         ),
@@ -202,39 +200,80 @@ verifiers.append(
 # Manipulation of plain text data with numpy
 verifiers.append(
     orlcitools.Verifier(
-        "Plain text format using numpy",
-        lambda: look_for_output("Fourth latitude = -84.74238586425781"),
+        "Plain text format using numpy: print 4th latitude",
+        lambda: look_for_output("Fourth latitude = -84.74239"),
     )
 )
 
+
 # Writing plain text data with numpy
+def verifier_text_file():
+    """Verifier function for the text file written with numpy."""
+    try:
+        array = np.loadtxt(filepath_txt)
+    except:
+        return VerifiedResult(
+            False, f'Text file "{filepath_csv}" could not be opened.'
+        )
+    try:
+        ok = array.shape == (32768, 3)
+        ok = ok and f"{array[:, 0].mean():0.3f}" == "179.297"
+        ok = ok and f"{array[:, 0].std():0.2f}" == "103.92"
+        ok = ok and f"{array[:, 1].mean():0.3f}" == "0.000"
+        ok = ok and f"{array[:, 1].std():0.2f}" == "51.76"
+        ok = ok and f"{array[:, 2].mean():0.3e}" == "2.726e-02"
+        ok = ok and f"{array[:, 2].std():0.3e}" == "2.892e-02"
+    except:
+        ok = False
+    if not ok:
+        return VerifiedResult(
+            False, f"Text file exists but its content is incorrect."
+        )
+    else:
+        return VerifiedResult(True, None)
+
+
 verifiers.append(
     orlcitools.Verifier(
-        "Writing plain text data with numpy",
-        lambda: orlcitools.verifier_function_checksum(
-            filepath_txt,
-            "b5b9107aa80ea474d11f774dd1c06a57939f656cce14bbb4575f6221e78d6f75",
-            msg_if_failed=(
-                f'File "{os.path.basename(filepath_txt)}" was found '
-                "but its content is incorrect."
-            ),
-        ),
+        "Writing plain text data with numpy", verifier_text_file
     )
 )
 
 # Writing CSV data with pandas
+
+
+def verifier_csv_file():
+    """Verifier function for the CSV file written with pandas."""
+    try:
+        df = pd.read_csv(filepath_csv)
+    except:
+        return VerifiedResult(
+            False, f'CSV file "{filepath_csv}" could not be opened.'
+        )
+    try:
+        ok = len(df.index) == 32768
+        ok = ok and f"{df.longitude.mean():0.3f}" == "179.297"
+        ok = ok and f"{df.longitude.std():0.2f}" == "103.92"
+        ok = ok and f"{df.latitude.mean():0.3f}" == "0.000"
+        ok = ok and f"{df.latitude.std():0.2f}" == "51.76"
+        ok = ok and f"{df.precip_kgm2s.mean():0.3e}" == "2.726e-05"
+        ok = ok and f"{df.precip_kgm2s.std():0.3e}" == "2.892e-05"
+        ok = ok and f"{df.temperature_k.mean():0.3f}" == "278.642"
+        ok = ok and f"{df.temperature_k.std():0.3f}" == "21.928"
+        ok = ok and f"{df.precip_gm2s.mean():0.3e}" == "2.726e-02"
+        ok = ok and f"{df.precip_gm2s.std():0.3e}" == "2.892e-02"
+    except:
+        ok = False
+    if not ok:
+        return VerifiedResult(
+            False, f"CSV file exists but its content is incorrect."
+        )
+    else:
+        return VerifiedResult(True, None)
+
+
 verifiers.append(
-    orlcitools.Verifier(
-        "Writing CSV data with pandas",
-        lambda: orlcitools.verifier_function_checksum(
-            filepath_csv,
-            "133c00df1d5f8c4870c1d33a10f61f05003565c5b1f4f68f92b13eb2088b22f5",
-            msg_if_failed=(
-                f'File "{os.path.basename(filepath_csv)}" was found '
-                "but its content is incorrect."
-            ),
-        ),
-    )
+    orlcitools.Verifier("Writing CSV data with pandas", verifier_csv_file)
 )
 
 
@@ -242,19 +281,19 @@ verifiers.append(
 verifiers.append(
     orlcitools.Verifier(
         "Reading NetCDF files (straight-forward temperature)",
-        lambda: look_for_output("sel_temperature = 251.4071502685547"),
+        lambda: look_for_output("sel_temperature = 251.41"),
     )
 )
 verifiers.append(
     orlcitools.Verifier(
         "Reading NetCDF files (interpolated temperature)",
-        lambda: look_for_output("interp_temperature = 253.23729918219428"),
+        lambda: look_for_output("interp_temperature = 253.24"),
     )
 )
 verifiers.append(
     orlcitools.Verifier(
         "Reading NetCDF files (maximum windspeed)",
-        lambda: look_for_output("max_windspeed = 63.261104583740234"),
+        lambda: look_for_output("max_windspeed = 63.26"),
     )
 )
 

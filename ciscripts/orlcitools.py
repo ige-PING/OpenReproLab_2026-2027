@@ -257,7 +257,7 @@ def verifier_function_is_absent(path):
             False,
             (
                 f'File or directory "{path}" was found '
-                "but it was expected to be absent"
+                "but it was expected to be absent."
             ),
         )
     return VerifiedResult(True, None)
