@@ -43,26 +43,54 @@ correct_answers = [
         ("Go check https://doi.org/10.1038/sdata.2016.18"),
     ),
     (
-        [1],
+        [1],  # F of FAIR
         ("Go check https://www.gofair.foundation/fair-principles"),
     ),
     (
-        [2],
+        [2],  # A of FAIR
         ("Go check https://www.gofair.foundation/fair-principles"),
     ),
     (
-        [0],
+        [0],  # I of FAIR
         ("Go check https://www.gofair.foundation/fair-principles"),
     ),
     (
-        [2],
+        [2],  # R of FAIR
         ("Go check https://www.gofair.foundation/fair-principles"),
     ),
     (
-        [0, 3],
+        [1, 2, 3],  # Findability
+        (
+            "Findability involves having a unique way to indentify the "
+            "dataset, including in the metadata, and to be able to explore "
+            "metadata via a search engine"
+        ),
+    ),
+    (
+        [0, 1],  # Accessibility
+        (
+            "Accessibility involves being able to use standard and open "
+            "transfer protocols to access the data. Long-term access to the "
+            "data (or at the very least to the metadata) is also important. "
+            "Making a dataset available upon request to the corresponding "
+            "author(s) of a paper is not a good accessibility technique."
+        ),
+    ),
+    (
+        [0, 1, 4, 5],  # Interoperability
         (
             "Interoperable data can be used and combined with other data, "
-            "and can be manipulated natively by a variety of software."
+            "and can be manipulated natively by a variety of software. "
+            "Software can rely on embedded metadata (such as variable names "
+            "that follow CF conventions) to manipulate the data."
+        ),
+    ),
+    (
+        [1, 2],  # Reusability
+        (
+            "In order to use a dataset, other users need to know what they "
+            "legally may or may not do with the dataset. They also need to "
+            "be able to properly attribute authorship."
         ),
     ),
     (
