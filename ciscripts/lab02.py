@@ -18,11 +18,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 import os
 import tempfile
 
+import cftime
 import netCDF4
 import numpy as np
 import orlcitools
 import pandas as pd
-import xarray as xr
 
 dir_repo = orlcitools.path_of_repo()
 dir_lab = os.path.join(dir_repo, "labs", "02_data-management")
@@ -441,11 +441,10 @@ def verifier_create_netcdf():
         )
     f = "%Y-%m-%d %H:%M:%S"
     try:
-        with xr.open_dataset(filepath_netcdf) as ds_xr:
-            times_from_file = [
-                str(t).removesuffix(".000000000").replace("T", " ")
-                for t in ds_xr.time.values
-            ]
+        times_from_file = [
+            t.strftime(f)
+            for t in cftime.num2date(ds.variables["time"], v.units, v.calendar)
+        ]
     except Exception as e:
         return VerifiedResult(
             False, f'Could not get time data from the file. Error: "{e}"'
