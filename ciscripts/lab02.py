@@ -254,7 +254,7 @@ def verifier_text_file():
         ok = False
     if not ok:
         return VerifiedResult(
-            False, f"Text file exists but its content is incorrect."
+            False, "Text file exists but its content is incorrect."
         )
     else:
         return VerifiedResult(True, None)
