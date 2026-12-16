@@ -18,6 +18,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 import hashlib
 import json
 import os
+import subprocess
 import sys
 from collections import namedtuple
 
@@ -77,6 +78,65 @@ def path_of_repo(path=None):
         raise RuntimeError(msg)
     else:
         return path_of_repo(parent)
+
+
+def run(args, **kwargs):
+    """Run given command and arguments as a subprocess.
+
+    Parameters
+    ----------
+    args: sequence
+        The command to run and its arguments, eg. ["grep", "-v", "some text"].
+    kwargs: dict
+        These are passed "as is" to subprocess.run.
+
+    Returns
+    -------
+    subprocess.CompletedProcess
+        The result of running the command.
+
+    Raises
+    ------
+    RuntimeError
+        If the command returns a non-zero exit code.
+
+    """
+    out = subprocess.run(args, **kwargs)
+    if out.returncode:
+        msg = f"Command '{' '.join(args)}' exited with non-zero return code."
+        raise RuntimeError(msg)
+    return out
+
+
+def run_stdout(args, **kwargs):
+    """Run given command and arguments as a subprocess and return stdout.
+
+    Parameters
+    ----------
+    args: sequence
+        The command to run and its arguments, eg. ["grep", "-v", "some text"].
+    kwargs: dict
+        These are passed "as is" to subprocess.run, but cannot contain
+        "capture_output" nor "text".
+
+    Returns
+    -------
+    [str]
+        The standard output of the command (one string per line).
+
+    Raises
+    ------
+    RuntimeError
+        If the command returns a non-zero exit code.
+
+    """
+    nope_list = ("capture_output", "text")
+    forbidden_kwargs = list(filter(lambda kwarg: kwarg in nope_list, kwargs))
+    if forbidden_kwargs:
+        msg = f"Forbidden keyword argument(s): {', '.join(forbidden_kwargs)}."
+        raise ValueError(msg)
+    out = run(args, capture_output=True, text=True, **kwargs)
+    return out.stdout[:-1].split("\n")
 
 
 def print_banner(name):
@@ -411,13 +471,17 @@ class Questionnaire:
         return VerifiedResult(questionnaire_is_correct, feedback)
 
 
-def parse_jupyter_notebook(filepath):
+def parse_jupyter_notebook(filepath, no_shell_cmd=True):
     """Parse Jupyter notebook.
 
     Parameters
     ----------
     filepath: str
         Path to the notebook to parse.
+    no_shell_cmd: bool
+        If True, then the shell function calls (code lines starting with ! in
+        the notebook's code cells) are not included in the code returned by
+        this function.
 
     Returns
     -------
@@ -443,9 +507,11 @@ def parse_jupyter_notebook(filepath):
         for out in cell["outputs"]:
             try:
                 if out["name"] == "stdout" and out["output_type"] == "stream":
-                    printed += out["txt"]
+                    printed += out["text"]
             except:
                 pass
     code = [line[:-1] if line.endswith("\n") else line for line in code]
+    if no_shell_cmd:
+        code = [line for line in code if not line.strip().startswith("!")]
     printed = [line[:-1] if line.endswith("\n") else line for line in printed]
     return {"code": code, "printed": printed}
