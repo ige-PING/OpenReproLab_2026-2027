@@ -16,6 +16,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 """
 
 import hashlib
+import json
 import os
 import sys
 from collections import namedtuple
@@ -408,3 +409,43 @@ class Questionnaire:
                     feedback += f"\nHint: {hint}"
 
         return VerifiedResult(questionnaire_is_correct, feedback)
+
+
+def parse_jupyter_notebook(filepath):
+    """Parse Jupyter notebook.
+
+    Parameters
+    ----------
+    filepath: str
+        Path to the notebook to parse.
+
+    Returns
+    -------
+    dict
+        Dictionary with the following keys:
+         - "code": all the lines of code found in the notebook.
+         - "printed": all the printed output found in the notebook.
+        These are given as lists of strings (one element = one line of code or
+        text). Superfluous endline characters have been removed from these
+        lines.
+
+    """
+    with open(os.path.expanduser(filepath)) as f:
+        notebook = json.load(f)
+    code = []
+    printed = []
+    for cell in notebook["cells"]:
+        if cell["cell_type"] != "code":
+            continue
+        code += cell["source"]
+        if "outputs" not in cell:
+            continue
+        for out in cell["outputs"]:
+            try:
+                if out["name"] == "stdout" and out["output_type"] == "stream":
+                    printed += out["txt"]
+            except:
+                pass
+    code = [line[:-1] if line.endswith("\n") else line for line in code]
+    printed = [line[:-1] if line.endswith("\n") else line for line in printed]
+    return {"code": code, "printed": printed}
