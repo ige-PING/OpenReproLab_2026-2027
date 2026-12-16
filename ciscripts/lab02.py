@@ -16,13 +16,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 """
 
 import os
-import sys
 import tempfile
 
 import cftime
-import orlcitools
 import netCDF4
 import numpy as np
+import orlcitools
 import pandas as pd
 
 dir_repo = orlcitools.path_of_repo()
@@ -155,7 +154,7 @@ verifiers.append(
 # Run the code from the notebook
 with tempfile.NamedTemporaryFile(dir=dir_lab, delete_on_close=False) as f:
     f.write(("\n".join(notebook["code"])).encode("utf-8"))
-    f.write("\n".encode("utf-8"))
+    f.write(b"\n")
     f.close()
     try:
         stdout = orlcitools.run_stdout(["python", f.name], cwd=dir_lab)
@@ -294,7 +293,7 @@ def verifier_csv_file():
         ok = False
     if not ok:
         return VerifiedResult(
-            False, f"CSV file exists but its content is incorrect."
+            False, "CSV file exists but its content is incorrect."
         )
     else:
         return VerifiedResult(True, None)

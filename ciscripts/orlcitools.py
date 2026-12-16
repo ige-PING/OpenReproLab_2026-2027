@@ -510,8 +510,8 @@ def parse_jupyter_notebook(filepath, no_shell_cmd=True):
                     printed += out["text"]
             except:
                 pass
-    code = [line[:-1] if line.endswith("\n") else line for line in code]
+    code = [line.removesuffix("\n") for line in code]
     if no_shell_cmd:
         code = [line for line in code if not line.strip().startswith("!")]
-    printed = [line[:-1] if line.endswith("\n") else line for line in printed]
+    printed = [line.removesuffix("\n") for line in printed]
     return {"code": code, "printed": printed}
