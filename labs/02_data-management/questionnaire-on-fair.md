@@ -56,7 +56,7 @@
   - [x] Use standard file formats
   - [x] Use file formats that can natively embark metadata, such as NetCDF
   - [ ] Put a DOI on the dataset
-  - [x] Include clear instructions on how to access the metadata
+  - [ ] Include clear instructions on how to access the metadata
   - [x] Make the data self-describing
   - [x] Use standard naming conventions (such as CF) for metadata
 
