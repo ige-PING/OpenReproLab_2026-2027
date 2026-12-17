@@ -16,3 +16,6 @@
 
 *
 **/*
+
+# Except the following files, which are tracked.
+!precipitation-and-temperature_gm2s.csv
