@@ -266,9 +266,8 @@ verifiers.append(
     )
 )
 
+
 # Writing CSV data with pandas
-
-
 def verifier_csv_file():
     """Verifier function for the CSV file written with pandas."""
     try:
@@ -324,9 +323,8 @@ verifiers.append(
     )
 )
 
+
 # Creating a CF-compliant NetCDF file
-
-
 def verifier_create_netcdf():
     """Verifier function for the part where we create a NetCDF file."""
     try:
@@ -380,7 +378,7 @@ def verifier_create_netcdf():
         )
     for varname, info in expected_vars.items():
         dims, stdname, units = info
-        # Variable if present
+        # Variable is present
         if varname not in ds.variables:
             return VerifiedResult(
                 False, f'Variable "{varname}" expected but not found.'
@@ -442,8 +440,7 @@ def verifier_create_netcdf():
     f = "%Y-%m-%d %H:%M:%S"
     try:
         times_from_file = [
-            t.strftime(f)
-            for t in cftime.num2date(ds.variables["time"], v.units, v.calendar)
+            t.strftime(f) for t in cftime.num2date(v, v.units, v.calendar)
         ]
     except Exception as e:
         return VerifiedResult(
