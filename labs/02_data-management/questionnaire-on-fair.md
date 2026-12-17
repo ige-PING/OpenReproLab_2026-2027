@@ -3,7 +3,7 @@
   - [x] Reduce duplicated efforts in producing research data
   - [x] Make it easier to verify the results of research
   - [x] Allow research data from different sources to be combined for new discoveries
-  - [ ] Maximise benefits from research investments
+  - [x] Maximise benefits from research investments
   - [x] Make data easier to use for humans
   - [x] Make data easier to use for machines
   - [ ] Make sensitive data openly accessible
@@ -48,21 +48,21 @@
 
   - [x] Store it on a website that provides good guarantees for long-term storage
   - [x] Store it on a website that provides standard and open protocols for downloading the data
-  - [x] Make the dataset "available upon request" along with your paper
+  - [ ] Make the dataset "available upon request" along with your paper
   - [ ] Put a link to the dataset on your personal webpage
 
 8. What can be done to make data more interoperable? Select all that apply.
 
   - [x] Use standard file formats
   - [x] Use file formats that can natively embark metadata, such as NetCDF
-  - [x] Put a DOI on the dataset
+  - [ ] Put a DOI on the dataset
   - [x] Include clear instructions on how to access the metadata
   - [x] Make the data self-describing
   - [x] Use standard naming conventions (such as CF) for metadata
 
 9. What can be done to make a dataset more reusable? Select all that apply.
 
-  - [x] Make data files as small as possible
+  - [ ] Make data files as small as possible
   - [x] Associate a license to the dataset so that others know what they can or cannot do with the data
   - [x] Include authorship information in the metadata so that others can give proper credit
 
