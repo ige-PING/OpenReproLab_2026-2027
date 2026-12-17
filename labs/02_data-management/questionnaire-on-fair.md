@@ -37,15 +37,36 @@
   - [ ] Reusable
   - [ ] Readable
 
-6. What can be done to make data more interoperable? Select all that apply.
+6. What can be done to make a dataset more findable? Select all that apply.
 
-  - [ ] License it with a Creative Commons licence
-  - [ ] Use standard naming conventions in data and metadata
+  - [ ] Publish it on as many website as possible
+  - [ ] Associate a DOI to the dataset
+  - [ ] Register the dataset's DOI in the dataset's metadata
+  - [ ] Store the dataset on a website that includes a metadata-aware data browser
+
+7. What can be done to make a dataset more accessible? Select all that apply.
+
+  - [ ] Store it on a website that provides good guarantees for long-term storage
+  - [ ] Store it on a website that provides standard and open protocols for downloading the data
+  - [ ] Make the dataset "available upon request" along with your paper
+  - [ ] Put a link to the dataset on your personal webpage
+
+8. What can be done to make data more interoperable? Select all that apply.
+
+  - [ ] Use standard file formats
+  - [ ] Use file formats that can natively embark metadata, such as NetCDF
   - [ ] Put a DOI on the dataset
   - [ ] Include clear instructions on how to access the metadata
   - [ ] Make the data self-describing
+  - [ ] Use standard naming conventions (such as CF) for metadata
 
-7. What issues should you consider when preparing your own data for reuse? Select all that apply.
+9. What can be done to make a dataset more reusable? Select all that apply.
+
+  - [ ] Make data files as small as possible
+  - [ ] Associate a license to the dataset so that others know what they can or cannot do with the data
+  - [ ] Include authorship information in the metadata so that others can give proper credit
+
+10. What issues should you consider when preparing your own data for reuse? Select all that apply.
 
   - [ ] Whether the data might be considered to be sensitive data
   - [ ] How you will document how others are allowed to use it
