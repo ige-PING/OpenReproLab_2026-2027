@@ -16,7 +16,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 """
 
 import hashlib
+import json
 import os
+import subprocess
 import sys
 from collections import namedtuple
 
@@ -76,6 +78,65 @@ def path_of_repo(path=None):
         raise RuntimeError(msg)
     else:
         return path_of_repo(parent)
+
+
+def run(args, **kwargs):
+    """Run given command and arguments as a subprocess.
+
+    Parameters
+    ----------
+    args: sequence
+        The command to run and its arguments, eg. ["grep", "-v", "some text"].
+    kwargs: dict
+        These are passed "as is" to subprocess.run.
+
+    Returns
+    -------
+    subprocess.CompletedProcess
+        The result of running the command.
+
+    Raises
+    ------
+    RuntimeError
+        If the command returns a non-zero exit code.
+
+    """
+    out = subprocess.run(args, **kwargs)
+    if out.returncode:
+        msg = f"Command '{' '.join(args)}' exited with non-zero return code."
+        raise RuntimeError(msg)
+    return out
+
+
+def run_stdout(args, **kwargs):
+    """Run given command and arguments as a subprocess and return stdout.
+
+    Parameters
+    ----------
+    args: sequence
+        The command to run and its arguments, eg. ["grep", "-v", "some text"].
+    kwargs: dict
+        These are passed "as is" to subprocess.run, but cannot contain
+        "capture_output" nor "text".
+
+    Returns
+    -------
+    [str]
+        The standard output of the command (one string per line).
+
+    Raises
+    ------
+    RuntimeError
+        If the command returns a non-zero exit code.
+
+    """
+    nope_list = ("capture_output", "text")
+    forbidden_kwargs = list(filter(lambda kwarg: kwarg in nope_list, kwargs))
+    if forbidden_kwargs:
+        msg = f"Forbidden keyword argument(s): {', '.join(forbidden_kwargs)}."
+        raise ValueError(msg)
+    out = run(args, capture_output=True, text=True, **kwargs)
+    return out.stdout[:-1].split("\n")
 
 
 def print_banner(name):
@@ -196,7 +257,7 @@ def verifier_function_is_absent(path):
             False,
             (
                 f'File or directory "{path}" was found '
-                "but it was expected to be absent"
+                "but it was expected to be absent."
             ),
         )
     return VerifiedResult(True, None)
@@ -408,3 +469,49 @@ class Questionnaire:
                     feedback += f"\nHint: {hint}"
 
         return VerifiedResult(questionnaire_is_correct, feedback)
+
+
+def parse_jupyter_notebook(filepath, no_shell_cmd=True):
+    """Parse Jupyter notebook.
+
+    Parameters
+    ----------
+    filepath: str
+        Path to the notebook to parse.
+    no_shell_cmd: bool
+        If True, then the shell function calls (code lines starting with ! in
+        the notebook's code cells) are not included in the code returned by
+        this function.
+
+    Returns
+    -------
+    dict
+        Dictionary with the following keys:
+         - "code": all the lines of code found in the notebook.
+         - "printed": all the printed output found in the notebook.
+        These are given as lists of strings (one element = one line of code or
+        text). Superfluous endline characters have been removed from these
+        lines.
+
+    """
+    with open(os.path.expanduser(filepath)) as f:
+        notebook = json.load(f)
+    code = []
+    printed = []
+    for cell in notebook["cells"]:
+        if cell["cell_type"] != "code":
+            continue
+        code += cell["source"]
+        if "outputs" not in cell:
+            continue
+        for out in cell["outputs"]:
+            try:
+                if out["name"] == "stdout" and out["output_type"] == "stream":
+                    printed += out["text"]
+            except:
+                pass
+    code = [line.removesuffix("\n") for line in code]
+    if no_shell_cmd:
+        code = [line for line in code if not line.strip().startswith("!")]
+    printed = [line.removesuffix("\n") for line in printed]
+    return {"code": code, "printed": printed}
