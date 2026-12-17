@@ -20,6 +20,8 @@ git clone https://github.com/ige-PING/OpenReproLab_2026-2027.git ./openreprolab_
 # ... or from Gricad's Gitlab
 git clone git@gricad-gitlab.univ-grenoble-alpes.fr:ping/openreprolab_2026-2027.git
 
+# /!\ For non-OpenReproLab students, clone your fork instead!
+
 # Move to the OpenReproLab directory
 cd openreprolab_2026-2027
 ```
@@ -151,7 +153,7 @@ As mentionned before, Git has noticed that you have modified the Python script. 
 
 ## Create a Jupyter notebook that plots microplastics data
 
-Now that you have downloaded scientific data in a reproducible manner, create a Python-based Jupyter notebook named `analyse-microplastics.ipynb` and plot the atmospheric concentration of microplastics as a function of year. In a different cell of the notebook, create another plot showing atmospheric deposition rates as a function of year.
+Now that you have downloaded scientific data in a reproducible manner, create a Python-based Jupyter notebook named `analyse_microplastics.ipynb` and plot the atmospheric concentration of microplastics as a function of year. In a different cell of the notebook, create another plot showing atmospheric deposition rates as a function of year.
 
 > [!TIP]
 > You can get inspiration from the sample code below :smiley:
@@ -194,7 +196,7 @@ Also print out in your notebook the average values of these two quantities, usin
 ```python
 conc_avg = # You have to calculate it
 dep_avg = # You have to calculate it
-print(f"Average atmospheric microplastics composition = {conc_avg:.4f} particles/m3")
+print(f"Average atmospheric microplastics composition = {conc_avg:.0f} particles/m3")
 print(f"Average microplastics deposition rate = {dep_avg:.0f} particles/m2/d")
 ```
 
@@ -214,7 +216,7 @@ At this stage, your notebook plots and analyzes data, with appropriate citation.
 One way to do so is to make it more explicit in your notebook from where and how you downloaded the data. Here we ask you to create a file named `lab01utils.py` that contains a function with the following header:
 
 ```python
-download_file_from_github(repository, commit, filepath):
+def download_file_from_github(repository, commit, filepath):
     """Download specific file from Github repository.
 
     Parameters

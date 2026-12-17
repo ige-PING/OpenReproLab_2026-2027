@@ -15,3 +15,8 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 __pycache__
+.DS_Store
+
+# We don't ignore .ipynb_checkpoints from lab 01 because it is an exercise for
+# students to add this to the local lab 01's gitignore file as part of the lab
+labs/02_data-management/.ipynb_checkpoints
