@@ -42,7 +42,7 @@
   - [ ] Publish it on as many website as possible
   - [x] Associate a DOI to the dataset
   - [x] Register the dataset's DOI in the dataset's metadata
-  - [ ] Store the dataset on a website that includes a metadata-aware data browser
+  - [x] Store the dataset on a website that includes a metadata-aware data browser
 
 7. What can be done to make a dataset more accessible? Select all that apply.
 
@@ -54,9 +54,9 @@
 8. What can be done to make data more interoperable? Select all that apply.
 
   - [x] Use standard file formats
-  - [ ] Use file formats that can natively embark metadata, such as NetCDF
+  - [x] Use file formats that can natively embark metadata, such as NetCDF
   - [x] Put a DOI on the dataset
-  - [ ] Include clear instructions on how to access the metadata
+  - [x] Include clear instructions on how to access the metadata
   - [x] Make the data self-describing
   - [x] Use standard naming conventions (such as CF) for metadata
 
@@ -64,7 +64,7 @@
 
   - [x] Make data files as small as possible
   - [x] Associate a license to the dataset so that others know what they can or cannot do with the data
-  - [x] Include authorship information in the metadata so that others can give proper credit
+  - [ ] Include authorship information in the metadata so that others can give proper credit
 
 10. What issues should you consider when preparing your own data for reuse? Select all that apply.
 
