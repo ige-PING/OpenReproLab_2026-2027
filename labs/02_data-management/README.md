@@ -1,8 +1,5 @@
 This content is released under the terms of the [Creative Commons Attribution Share Alike 4.0 International license](https://creativecommons.org/licenses/by-sa/4.0/).
 
-> [!IMPORTANT]
-> This lab is not ready. Please do not start working on it until it is ready.
-
 # Your first Git merging
 
 > [!NOTE]
