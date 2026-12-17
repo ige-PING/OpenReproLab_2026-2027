@@ -1,13 +1,13 @@
 1. Which of these are guiding principles of the FAIR philosophy? Select all that apply.
 
-  - [ ] Reduce duplicated efforts in producing research data
+  - [x] Reduce duplicated efforts in producing research data
   - [x] Make it easier to verify the results of research
   - [x] Allow research data from different sources to be combined for new discoveries
-  - [ ] Maximise benefits from research investments
+  - [x] Maximise benefits from research investments
   - [x] Make data easier to use for humans
   - [x] Make data easier to use for machines
   - [ ] Make sensitive data openly accessible
-  - [x] Force researchers to share research data
+  - [ ] Force researchers to share research data
 
 2. What does the F in FAIR principles stand for?
 
