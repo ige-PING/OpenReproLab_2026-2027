@@ -3,7 +3,7 @@
   - [x] Reduce duplicated efforts in producing research data
   - [x] Make it easier to verify the results of research
   - [x] Allow research data from different sources to be combined for new discoveries
-  - [ ] Maximise benefits from research investments
+  - [x] Maximise benefits from research investments
   - [x] Make data easier to use for humans
   - [x] Make data easier to use for machines
   - [ ] Make sensitive data openly accessible
