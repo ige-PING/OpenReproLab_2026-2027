@@ -5,7 +5,7 @@
   - [x] Allow research data from different sources to be combined for new discoveries
   - [x] Maximise benefits from research investments
   - [x] Make data easier to use for humans
-  - [ ] Make data easier to use for machines
+  - [x] Make data easier to use for machines
   - [ ] Make sensitive data openly accessible
   - [ ] Force researchers to share research data
 
@@ -42,7 +42,7 @@
   - [ ] Publish it on as many website as possible
   - [x] Associate a DOI to the dataset
   - [x] Register the dataset's DOI in the dataset's metadata
-  - [ ] Store the dataset on a website that includes a metadata-aware data browser
+  - [x] Store the dataset on a website that includes a metadata-aware data browser
 
 7. What can be done to make a dataset more accessible? Select all that apply.
 
@@ -58,13 +58,13 @@
   - [ ] Put a DOI on the dataset
   - [x] Include clear instructions on how to access the metadata
   - [x] Make the data self-describing
-  - [ ] Use standard naming conventions (such as CF) for metadata
+  - [x] Use standard naming conventions (such as CF) for metadata
 
 9. What can be done to make a dataset more reusable? Select all that apply.
 
-  - [x] Make data files as small as possible
-  - [ ] Associate a license to the dataset so that others know what they can or cannot do with the data
-  - [ ] Include authorship information in the metadata so that others can give proper credit
+  - [ ] Make data files as small as possible
+  - [x] Associate a license to the dataset so that others know what they can or cannot do with the data
+  - [x] Include authorship information in the metadata so that others can give proper credit
 
 10. What issues should you consider when preparing your own data for reuse? Select all that apply.
 
@@ -72,5 +72,5 @@
   - [x] How you will document how others are allowed to use it
   - [x] Which metadata standards and naming conventions provide accurate and relevant information about the content and context of the research data
   - [x] The file formats you will use
-  - [ ] Conventions and standards of the platform, portal, or repository to deposit the data
-  - [ ] Completeness of data documentation for future users
+  - [x] Conventions and standards of the platform, portal, or repository to deposit the data
+  - [x] Completeness of data documentation for future users
